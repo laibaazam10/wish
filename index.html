@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Birthday Love 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    scroll-behavior:smooth;
+}
+
+/* ALL SECTIONS */
+section{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+/* PAGE 1 */
+#page1{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+}
+
+#page1 h1{
+    font-size:40px;
+}
+
+/* BUTTON */
+a{
+    margin-top:20px;
+    padding:12px 25px;
+    background:white;
+    color:#ff4d6d;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+/* PAGE 2 SPLIT */
+#page2{
+    display:flex;
+    flex-direction:row;
+}
+
+/* LEFT SIDE */
+.left{
+    width:40%;
+    background:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+}
+
+/* images */
+.left img{
+    width:130px;
+    height:130px;
+    border-radius:15px;
+    object-fit:cover;
+    border:3px solid #ff4d6d;
+    transition:0.3s;
+}
+
+.left img:hover{
+    transform:scale(1.1);
+}
+
+/* NEXT BUTTON */
+.next-btn{
+    margin-top:10px;
+    padding:10px 20px;
+    background:#ff4d6d;
+    color:white;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+/* RIGHT SIDE */
+.right{
+    width:60%;
+    background:#ff4d6d;   /* FULL PURE PINK FIX */
+    color:white;
+    position:relative;
+    overflow:hidden;
+    padding:40px;
+}
+
+.scroll{
+    position:absolute;
+    bottom:-100%;
+    width:90%;
+    animation:scrollUp 12s linear infinite;  /* FAST SPEED */
+}
+
+@keyframes scrollUp{
+    0%{bottom:-100%;}
+    100%{bottom:120%;}
+}
+
+p{
+    line-height:1.8;
+}
+
+/* PAGE 3 */
+#page3{
+    background:#ffe0ec;
+}
+
+/* PAGE 4 */
+#page4{
+    background:black;
+    color:white;
+}
+
+/* HEARTS */
+.heart{
+    position:fixed;
+    color:white;
+    animation:float 6s linear infinite;
+}
+
+#page4{
+    background:black;
+    color:white;
+    position:relative;
+    overflow:hidden;
+    flex-direction:column;
+}
+
+#heartContainer{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
+}
+#page4 h1{
+    position:relative;
+    z-index:2;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh); opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section id="page1">
+    <h1>🎉 Happy Birthday My Love 💖</h1>
+    <p>A special surprise is waiting for you...</p>
+    <a href="#page2">Start 💌</a>
+</section>
+
+<!-- PAGE 2 SPLIT -->
+<section id="page2">
+
+    <!-- LEFT -->
+    <div class="left">
+        <img src="image/picc1.jpg">
+        <img src="image/picc2.jpg">
+        <img src="image/picc3.jpg">
+
+        <!-- NEXT BUTTON -->
+        <a class="next-btn" href="#page3">Next ➜</a>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+
+        <div class="scroll">
+
+            <h1>💖 My Love Message 💖</h1>
+
+            <p>
+                You are the most beautiful part of my life ❤️<br><br>
+
+                Every moment with you feels like a dream ✨<br><br>
+
+                You are my peace, my happiness, my everything 💖<br><br>
+
+                I truly love you ❤️<br><br>
+
+                Your smile makes my world brighter 🌸<br><br>
+
+                On your birthday, you mean everything to me 💌<br><br>
+
+                I am lucky to have you 💖<br><br>
+
+                Happy Birthday my love 🎂💖
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+    <h2>💌 My Message for You</h2>
+    <p style="max-width:300px;">
+        You are my heart ❤️  
+        My happiness ✨  
+        My forever 💖  
+    </p>
+    <a href="#page4">Final Surprise 🎁</a>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page4">
+    <h1>💖 I Love You Forever 💖</h1>
+    <div id="heartContainer"></div>
+</section>
+
+<script>
+    setInterval(() => {
+
+    let container = document.getElementById("heartContainer");
+
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+
+    let containerWidth = container.offsetWidth;
+
+    heart.style.position = "absolute";
+    heart.style.left = Math.random() * containerWidth + "px";
+    heart.style.bottom = "0px";
+
+    heart.style.fontSize = (Math.random() * 25 + 10) + "px";
+
+    container.appendChild(heart);
+
+    // animation
+    heart.animate([
+        { transform: "translateY(0)", opacity: 1 },
+        { transform: "translateY(-100vh)", opacity: 0 }
+    ], {
+        duration: 6000,
+        easing: "linear"
+    });
+
+    setTimeout(() => heart.remove(), 6000);
+
+}, 200);
+</script>
+
+</body>
+</html>
